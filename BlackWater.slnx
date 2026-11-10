@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BlackWater.Console/BlackWater.Console.csproj" />
+  <Project Path="BlackWater.Core/BlackWater.Core.csproj" />
+  <Project Path="BlackWater.Tests/BlackWater.Tests.csproj" />
+</Solution>
