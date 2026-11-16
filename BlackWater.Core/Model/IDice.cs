@@ -8,6 +8,6 @@ public interface IDice
     /// <summary>
     /// Rolls the dice and returns a value between 1 and 6.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>A number from 1 to 6 inclusive</returns>
     int Roll();
 }
