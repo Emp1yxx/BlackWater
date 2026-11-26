@@ -51,13 +51,13 @@ public class Player
         Stats[Stat.Will] = will;
     }
 
-    public int GetStat(Stat stat) => Stats[stat];
+    public int GetStat(Stat stat) => Stats.TryGetValue(stat, out int value) ? value : 0;
 
     public bool HasItem(string id) => Inventory.Any(item => item.Id == id);
     public bool AddItem(Item item)
     {
         if (item == null || Inventory.Count >= MaxInventorySize) return false;
-        else if (HasItem(item.Id)) return false;
+        if (HasItem(item.Id)) return false;
 
         Inventory.Add(item);
         return true;
@@ -72,6 +72,12 @@ public class Player
         return true;
     }
 
-    public void SetPenalty(int penalty) => Penalty = penalty;
+    public void SetPenalty(int penalty)
+    {
+        if (penalty < 0) throw new ArgumentOutOfRangeException(nameof(penalty), "Величина помехи не может быть отрицательной.");
+
+        Penalty = penalty;
+    }
     public void ResetPenalty() => Penalty = 0;
+
 }
