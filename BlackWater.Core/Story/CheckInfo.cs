@@ -9,16 +9,16 @@ public class CheckInfo
     public int Threshold { get; set; }
 
     public string BonusItem { get; set; }
-    
+
     public int Bonus { get; set; }
 
     public CheckInfo()
     {
-        
+
     }
     public CheckInfo(Stat stat, int threshold, string bonusItem, int bonus)
     {
-        Stat = stat; 
+        Stat = stat;
         Threshold = threshold;
         BonusItem = bonusItem;
         Bonus = bonus;

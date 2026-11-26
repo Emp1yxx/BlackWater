@@ -8,10 +8,10 @@ public class Effect
 
     public Effect()
     {
-        
+
     }
 
-    public Effect( string value, EffectType type )
+    public Effect(string value, EffectType type)
     {
         Value = value;
         Type = type;
