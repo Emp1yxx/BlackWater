@@ -13,7 +13,7 @@ public class CheckService
     public CheckResult Perform(Player player, Stat stat, int threshold, int bonus)
     {
         ArgumentNullException.ThrowIfNull(player);
-        if (threshold < 0) throw new ArgumentOutOfRangeException(nameof(threshold),"Порог проверки должен быть больше нуля.");
+        if (threshold <= 0) throw new ArgumentOutOfRangeException(nameof(threshold),"Порог проверки должен быть больше нуля.");
         if (bonus < 0) throw new ArgumentOutOfRangeException(nameof(bonus),"Бонус не может быть отрицательным.");
 
         int statValue = player.GetStat(stat);
