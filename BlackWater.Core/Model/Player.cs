@@ -14,13 +14,13 @@ public class Player
     private const int MinPointsPerStat = 0;
 
     [JsonInclude]
-    public Dictionary<Stat, int> Stats {get; private set; }
+    public Dictionary<Stat, int> Stats { get; private set; }
 
     [JsonInclude]
-    public List<Item> Inventory {get; private set; }
+    public List<Item> Inventory { get; private set; }
 
     [JsonInclude]
-    public int Penalty {get; private set; }
+    public int Penalty { get; private set; }
 
     public Player()
     {
@@ -35,11 +35,11 @@ public class Player
 
     public void DistributePoints(int strength, int dexterity, int will)
     {
-        int[] stats = {strength, dexterity, will};
+        int[] stats = { strength, dexterity, will };
 
         foreach (int value in stats)
         {
-            if (value < MinPointsPerStat || value > MaxPointsPerStat) 
+            if (value < MinPointsPerStat || value > MaxPointsPerStat)
             {
                 throw new ArgumentOutOfRangeException(
                 nameof(stats),
