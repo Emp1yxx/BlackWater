@@ -11,6 +11,6 @@ public class RandomDice : IDice
 
     public int Roll()
     {
-        return _random.Next(1, 7);
+        return _random.Next(DiceRules.MinRoll, DiceRules.MaxRoll + 1);
     }
 }

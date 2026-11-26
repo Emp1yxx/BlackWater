@@ -44,7 +44,7 @@ public class Player
             }
         }
 
-        if (strength + dexterity + will != TotalStatPoints) throw new ArgumentException($"Сумма характеристик должна быть равна {TotalStatPoints}");
+        if (strength + dexterity + will != TotalStatPoints) throw new ArgumentException($"Сумма характеристик должна быть равна {TotalStatPoints}.");
 
         Stats[Stat.Strength] = strength;
         Stats[Stat.Dexterity] = dexterity;
