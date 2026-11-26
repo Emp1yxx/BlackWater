@@ -22,7 +22,7 @@ public class GameState
     {
         ArgumentNullException.ThrowIfNull(player);
         ArgumentException.ThrowIfNullOrWhiteSpace(sceneId);
-        Player = player;
+        Player  = player;
         SceneId = sceneId;
     }
 

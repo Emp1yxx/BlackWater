@@ -12,7 +12,7 @@ public class Item
 
     public Item(string id, string name)
     {
-        Id = id;
+        Id   = id;
         Name = name;
     }
 }
