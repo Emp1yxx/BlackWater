@@ -1,15 +1,28 @@
 namespace BlackWater.Core.Model;
 
+/// <summary>
+/// Выполняет игровые проверки характеристик с учётом броска, бонуса и временной помехи персонажа.
+/// </summary>
 public class CheckService
 {
     private readonly IDice _dice;
 
+    /// <summary>Создаёт сервис проверок с указанным источником бросков.</summary>
     public CheckService(IDice dice)
     {
         ArgumentNullException.ThrowIfNull(dice);
         _dice = dice;
     }
 
+    /// <summary>
+    /// Выполняет проверку характеристики и возвращает детализированный результат расчёта.
+    /// </summary>
+    /// <remarks>
+    /// Помеха персонажа применяется к этой проверке независимо от её исхода и сразу после этого сбрасывается.
+    /// </remarks>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// Выбрасывается, если порог не положительный или бонус отрицательный.
+    /// </exception>
     public CheckResult Perform(Player player, Stat stat, int threshold, int bonus)
     {
         ArgumentNullException.ThrowIfNull(player);
