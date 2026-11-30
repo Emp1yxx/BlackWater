@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace BlackWater.Core.Model;
 
 /// <summary>
@@ -8,9 +10,11 @@ public class Item
     /// <summary>
     /// Стабильный идентификатор предмета. По нему определяется уникальность предмета в инвентаре.
     /// </summary>
+    [JsonInclude]
     public string Id { get; private set; } = string.Empty;
 
     /// <summary>Отображаемое название предмета.</summary>
+    [JsonInclude]
     public string Name { get; private set; } = string.Empty;
 
     /// <summary>
