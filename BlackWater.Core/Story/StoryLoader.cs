@@ -151,8 +151,13 @@ public static class StoryLoader
                 throw new StoryFormatException($"{effectLocation}: помеха должна быть неотрицательным целым числом, указано '{effect.Value}'.");
         }
 
-        if (!string.IsNullOrWhiteSpace(outcome.NextScene) && !ids.Contains(outcome.NextScene))
+        bool hasNext = !string.IsNullOrWhiteSpace(outcome.NextScene);
+
+        if (outcome.StayInScene && hasNext)
+            throw new StoryFormatException($"{location}: указаны и переход, и «остаться в сцене».");
+        if (!outcome.StayInScene && !hasNext)
+            throw new StoryFormatException($"{location}: не указан ни переход, ни «остаться в сцене».");
+        if (hasNext && !ids.Contains(outcome.NextScene))
             throw new StoryFormatException($"{location}: переход в несуществующую сцену '{outcome.NextScene}'.");
     }
 }
-

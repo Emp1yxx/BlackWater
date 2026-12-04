@@ -1,20 +1,31 @@
 namespace BlackWater.Core.Story;
-// Эффект, который применяется к состоянию игры после выбора
 
+/// <summary> Эффект, который применяется к состоянию игры после выбора пункта.</summary>
 public class Effect
 {
-    public string Value { get; set; }
+    /// <summary>Вид эффекта.</summary>
     public EffectType Type { get; set; }
 
+    /// <summary>
+    /// Параметр эффекта: идентификатор предмета (<see cref="EffectType.GiveItem"/>, <see cref="EffectType.RemoveItem"/>),
+    /// имя флага (<see cref="EffectType.SetFlag"/>) или величина помехи числом (<see cref="EffectType.SetPenalty"/>).
+    /// </summary>
+    public string Value { get; set; } = string.Empty;
+
+    /// <summary>Создаёт пустой эффект для десериализации.</summary>
     public Effect()
     {
-
     }
 
-    public Effect(string value, EffectType type)
+    /// <summary>Создаёт эффект.</summary>
+    /// <param name="type">Вид эффекта.</param>
+    /// <param name="value">Параметр эффекта.</param>
+    /// <exception cref="ArgumentException"><paramref name="value"/> пустой.</exception>
+    public Effect(EffectType type, string value)
     {
-        Value = value;
+        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+
         Type = type;
+        Value = value;
     }
 }
-
