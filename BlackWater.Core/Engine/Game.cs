@@ -152,7 +152,7 @@ public class Game
 
                 State.Player.SetPenalty(penalty);
                 if (penalty > 0)
-                    messages.Add($"Рана: −{penalty} к следующей проверке.");
+                    messages.Add($"Рана: -{penalty} к следующей проверке.");
                 break;
 
             default:
