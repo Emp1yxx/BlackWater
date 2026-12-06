@@ -22,4 +22,10 @@
     <ProjectReference Include="..\BlackWater.Core\BlackWater.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\BlackWater.Console\Resources\story.json" Link="Resources\story.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>
