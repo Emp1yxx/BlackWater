@@ -30,6 +30,14 @@ public class SaveManager
     /// <summary>Равно <see langword="true"/>, если файл сохранения существует.</summary>
     public bool HasSave => File.Exists(SavePath);
 
+    private static bool HasValidStats(Player player)
+    {
+        if (player.Stats is null) return false;
+        var values = Enum.GetValues<Stat>().Select(player.GetStat).ToList();
+
+        return values.All(v => v >= 0 && v <= 2) && values.Sum() == 3;
+    }
+
     /// <summary>Сохраняет состояние игры.</summary>
     /// <param name="state">Состояние игры.</param>
     /// <exception cref="IOException">Не удалось записать файл.</exception>
@@ -62,6 +70,12 @@ public class SaveManager
                 return null;
             }
 
+        if (!HasValidStats(state.Player))
+            {
+                error = "Сохранение повреждено: неверные характеристики";
+                return null;
+            }
+            
             return state;
         }
         catch (Exception ex) when (ex is JsonException or IOException or InvalidDataException or UnauthorizedAccessException)
