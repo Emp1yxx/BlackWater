@@ -70,7 +70,7 @@ public class SaveManager
                 return null;
             }
 
-        if (state.Player.Penalty < 0)
+        if (state.Player.Penalty < 0 || state.Player.Penalty > 1)
             {
                 error = "Сохранения повреждено: неверная помеха";
                 return null;
