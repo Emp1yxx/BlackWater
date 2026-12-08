@@ -70,12 +70,24 @@ public class SaveManager
                 return null;
             }
 
+        if (state.Player.Penalty < 0)
+            {
+                error = "Сохранения повреждено: неверная помеха";
+                return null;
+            }
+
+        if (state.Player.Inventory is null || state.Player.Inventory.Count > 3)
+            {
+                error = "Сохранение повреждено: неверный инвентарь";
+                return null;
+            }
+        
         if (!HasValidStats(state.Player))
             {
                 error = "Сохранение повреждено: неверные характеристики";
                 return null;
             }
-            
+
             return state;
         }
         catch (Exception ex) when (ex is JsonException or IOException or InvalidDataException or UnauthorizedAccessException)
