@@ -1,0 +1,13 @@
+using BlackWater.WinForms.Forms;
+
+namespace BlackWater.WinForms;
+
+internal static class Program
+{
+    [STAThread]
+    private static void Main()
+    {
+        ApplicationConfiguration.Initialize();
+        Application.Run(new Form1());
+    }
+}
